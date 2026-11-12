@@ -1,4 +1,4 @@
-package com.test.ThreadManager
+package com.threadManager
 
 import java.util.concurrent.Future
 import java.util.concurrent.LinkedBlockingQueue

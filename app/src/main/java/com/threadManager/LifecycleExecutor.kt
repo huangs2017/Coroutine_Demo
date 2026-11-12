@@ -1,4 +1,4 @@
-package com.test.ThreadManager
+package com.threadManager
 
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner

@@ -1,15 +1,15 @@
 [versions]
-agp = "8.9.1"
-kotlin = "2.0.21"
-coreKtx = "1.13.1"
-appcompat = "1.7.0"
-material = "1.10.0"
+agp = "9.5.1"
+kotlin = "2.4.21"
+coreKtx = "1.19.1"
+appcompat = "1.8.0"
+material = "1.14.0"
 
-retrofit = "2.11.0"
+retrofit = "3.0.0"
 
-rxjava = "3.0.8"
-adapterRxjava3 = "2.9.0"
-rxandroid = "3.0.0"
+rxjava = "3.1.12"
+adapterRxjava3 = "3.0.0"
+rxandroid = "3.0.2"
 
 
 [libraries]

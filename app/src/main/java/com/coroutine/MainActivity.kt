@@ -27,8 +27,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         GlobalScope.launch(Dispatchers.Main) {
-            ioCode1()
-            uiCode1()
+            ioCode()
+            uiCode()
         }
 
 
@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
         // 协程方式
         GlobalScope.launch(Dispatchers.Main) {
           try {
-            val repos = api.listReposKt("rengwuxian") // 后台
+            val repos = api.listReposKt("huangs2017") // 后台
             binding.textView.text = repos[0].name // 前台
           } catch (e: Exception) {
             binding.textView.text = e.message // 前台
@@ -47,7 +47,7 @@ class MainActivity : AppCompatActivity() {
 
 
         // RxJava方式
-//        api.listReposRx("rengwuxian")
+//        api.listReposRx("huangs2017")
 //            .observeOn(AndroidSchedulers.mainThread())
 //            .subscribe(object : SingleObserver<List<Repo>> {
 //                override fun onSuccess(repos: List<Repo>) {
@@ -63,14 +63,14 @@ class MainActivity : AppCompatActivity() {
 
 
         // 原始方式
-//        api.listRepos("rengwuxian")
+//        api.listRepos("huangs2017")
 //          .enqueue(object : Callback<List<Repo>?> {
 //            override fun onResponse(call: Call<List<Repo>?>, response: Response<List<Repo>?>) {
-//              val nameRengwuxian = response.body()?.get(0)?.name
+//              val name = response.body()?.get(0)?.name
 //              api.listRepos("google")
 //                .enqueue(object : Callback<List<Repo>?> {
 //                  override fun onResponse(call: Call<List<Repo>?>, response: Response<List<Repo>?>) {
-//                    binding.textView.text = "${nameRengwuxian}-${response.body()?.get(0)?.name}"
+//                    binding.textView.text = "${name}-${response.body()?.get(0)?.name}"
 //                  }
 //
 //                  override fun onFailure(call: Call<List<Repo>?>, t: Throwable) { }
@@ -84,28 +84,28 @@ class MainActivity : AppCompatActivity() {
 
         // 2个请求并行
 //        GlobalScope.launch(Dispatchers.Main) {
-//          val one = async { api.listReposKt("rengwuxian") } // 同时执行
+//          val one = async { api.listReposKt("huangs2017") } // 同时执行
 //          val two = async { api.listReposKt("google") } // 同时执行
 //          binding.textView.text = "${one.await()[0].name} -> ${two.await()[0].name}"
 //        }
 
         // 2个请求并行
 //        Single.zip(
-//            api.listReposRx("rengwuxian"),
+//            api.listReposRx("huangs2017"),
 //            api.listReposRx("google"),
 //            { list1, list2 -> "${list1[0].name} - ${list2[0].name}" }
 //        ).observeOn(AndroidSchedulers.mainThread())
 //            .subscribe { combined -> binding.textView.text = combined }
     }
 
-    suspend fun ioCode1() {
+    suspend fun ioCode() {
         withContext(Dispatchers.IO) {
-            println("Coroutines Camp io1 ${Thread.currentThread().name}")
+            println("Coroutines io ${Thread.currentThread().name}")
         }
     }
 
-    fun uiCode1() {
-        println("Coroutines Camp ui1 ${Thread.currentThread().name}")
+    fun uiCode() {
+        println("Coroutines ui ${Thread.currentThread().name}")
     }
 
 }

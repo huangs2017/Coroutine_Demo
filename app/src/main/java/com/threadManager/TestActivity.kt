@@ -1,11 +1,9 @@
-package com.ThreadManager
+package com.threadManager
 
 import android.content.ComponentCallbacks2
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.test.ThreadManager.AppExecutor
-import com.test.ThreadManager.LifecycleExecutor
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.launch
